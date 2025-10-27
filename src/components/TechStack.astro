@@ -1,0 +1,29 @@
+---
+import { techColors, defaultTechColor } from "../data/techColors";
+
+interface Props {
+  tech: string[];
+}
+
+const { tech } = Astro.props;
+
+// Función para obtener los colores de una tecnología
+const getTechColors = (techName: string) => {
+  return techColors[techName] || defaultTechColor;
+};
+---
+
+<div class="flex flex-wrap gap-2">
+  {
+    tech.map((item: string) => {
+      const colors = getTechColors(item);
+      return (
+        <span
+          class={`group relative px-3 py-1.5 text-xs font-medium ${colors.bg} ${colors.text} rounded-full border ${colors.border} ${colors.hover} hover:scale-105 hover:shadow-md transition-all duration-300 cursor-default`}
+        >
+          <span class="relative z-10">{item}</span>
+        </span>
+      );
+    })
+  }
+</div>

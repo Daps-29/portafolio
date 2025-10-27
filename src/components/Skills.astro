@@ -1,0 +1,56 @@
+---
+import { skills } from "../data/skills";
+---
+
+<section id="skills" class="py-20 px-4">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 animate-fade-in">
+      Habilidades
+    </h2>
+    <p
+      class="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto animate-slide-up"
+    >
+      Tecnologías y herramientas que domino para crear soluciones completas
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      {
+        skills.map((skillSet, index) => (
+          <div
+            class="group bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md border border-gray-200 dark:border-gray-700 hover:shadow-xl hover:border-primary-500 dark:hover:border-primary-500 transition-all duration-500 hover:-translate-y-2 animate-scale-in"
+            style={`animation-delay: ${index * 100}ms`}
+          >
+            <h3 class="text-2xl font-bold mb-6 text-primary-600 dark:text-primary-400 group-hover:scale-105 transition-transform duration-300">
+              {skillSet.category}
+            </h3>
+            <div class="space-y-4">
+              {skillSet.items.map((skill) => (
+                <div class="group/skill">
+                  <div class="flex justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-900 dark:text-white group-hover/skill:text-primary-600 dark:group-hover/skill:text-primary-400 transition-colors duration-300">
+                      {skill.name}
+                    </span>
+                    <span class="text-sm text-gray-600 dark:text-gray-400 font-semibold">
+                      {skill.level}%
+                    </span>
+                  </div>
+                  <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                    <div
+                      class="bg-primary-600 dark:bg-primary-500 h-2 rounded-full transition-all duration-1000 ease-out hover:bg-primary-700 dark:hover:bg-primary-400 relative overflow-hidden"
+                      style={`width: ${skill.level}%`}
+                    >
+                      <div
+                        class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"
+                        style="background-size: 200% 100%"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

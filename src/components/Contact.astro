@@ -1,0 +1,116 @@
+---
+import FormField from "./FormField.astro";
+---
+
+<section id="contact" class="py-20 px-4 bg-gray-50 dark:bg-gray-800/50">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Contacto</h2>
+    <p
+      class="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto"
+    >
+      ¿Tienes un proyecto en mente? ¡Me encantaría escuchar sobre él!
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="space-y-6">
+        <div class="flex items-start gap-4">
+          <div class="p-3 bg-primary-600 dark:bg-primary-500 rounded-lg">
+            <svg
+              class="w-6 h-6 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              ></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-1 text-gray-900 dark:text-white">
+              Email
+            </h3>
+            <p class="text-gray-600 dark:text-gray-400">dpinto1229@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="p-3 bg-primary-600 dark:bg-primary-500 rounded-lg">
+            <svg
+              class="w-6 h-6 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+              ></path>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-1 text-gray-900 dark:text-white">
+              Ubicación
+            </h3>
+            <p class="text-gray-600 dark:text-gray-400">La Paz, Bolivia</p>
+          </div>
+        </div>
+      </div>
+
+      <form
+        id="contact-form"
+        class="space-y-4 bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md border border-gray-200 dark:border-gray-700"
+        aria-describedby="contact-form-status"
+      >
+        <FormField
+          id="name"
+          label="Nombre"
+          type="text"
+          placeholder="Tu nombre"
+          required
+        />
+
+        <FormField
+          id="email"
+          label="Email"
+          type="email"
+          placeholder="tu@email.com"
+          required
+        />
+
+        <FormField
+          id="message"
+          label="Mensaje"
+          placeholder="Cuéntame sobre tu proyecto..."
+          rows={4}
+          required
+        />
+
+        <button
+          type="submit"
+          class="w-full px-8 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-all duration-300 font-medium hover:shadow-lg hover:shadow-primary-500/50 hover:scale-[1.02] active:scale-95"
+        >
+          Enviar Mensaje
+        </button>
+      </form>
+      <!-- Snackbar / status -->
+      <div
+        id="contact-snackbar"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 transform hidden px-4 py-2 rounded-md text-white shadow-lg"
+      >
+      </div>
+    </div>
+  </div>
+</section>

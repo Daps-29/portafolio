@@ -1,0 +1,67 @@
+---
+import { experiences } from "../data/experiences";
+import type { Experience } from "../types";
+import TechStack from "./TechStack.astro";
+---
+
+<section id="experience" class="py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 animate-fade-in">
+      Experiencia
+    </h2>
+    <p
+      class="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto animate-slide-up"
+    >
+      Mi trayectoria profesional en desarrollo de software
+    </p>
+
+    <div class="space-y-8">
+      {
+        experiences.map((exp, index) => (
+          <div
+            class="group relative pl-8 md:pl-12 border-l-2 border-gray-300 dark:border-gray-700 hover:border-primary-500 dark:hover:border-primary-500 transition-colors duration-500 animate-slide-in-left"
+            style={`animation-delay: ${index * 150}ms`}
+          >
+            {/* Punto en la línea de tiempo */}
+            <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-primary-600 dark:bg-primary-400 group-hover:scale-150 group-hover:shadow-lg group-hover:shadow-primary-500/50 transition-all duration-500" />
+
+            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md hover:shadow-2xl transition-all duration-500 border border-gray-200 dark:border-gray-700 group-hover:border-primary-500 dark:group-hover:border-primary-500 hover:-translate-x-2">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
+                <div>
+                  <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">
+                    {exp.position}
+                  </h3>
+                  <p class="text-lg text-primary-600 dark:text-primary-400 font-medium">
+                    {exp.company}
+                  </p>
+                </div>
+                <span class="text-sm text-gray-600 dark:text-gray-400 mt-2 md:mt-0 inline-flex items-center group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">
+                  <svg
+                    class="w-4 h-4 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                  {exp.period}
+                </span>
+              </div>
+
+              <p class="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+                {exp.description}
+              </p>
+
+              <TechStack tech={exp.technologies} />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

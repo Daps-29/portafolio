@@ -1,0 +1,19 @@
+---
+interface Props {
+  href: string;
+  ariaLabel: string;
+  children: any;
+}
+
+const { href, ariaLabel } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="w-12 h-12 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-primary-600 dark:hover:bg-primary-600 hover:text-white transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary-500/30 active:scale-95"
+  aria-label={ariaLabel}
+>
+  <slot />
+</a>

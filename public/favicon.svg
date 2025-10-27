@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#be123c;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="codeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ffe4e6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fondo con esquinas redondeadas -->
+  <rect width="100" height="100" rx="20" fill="url(#bgGrad)"/>
+  
+  <!-- Borde interior sutil -->
+  <rect x="5" y="5" width="90" height="90" rx="17" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+  
+  <!-- Símbolo de código minimalista -->
+  <g fill="url(#codeGrad)" transform="translate(50, 50)">
+    <!-- Bracket izquierdo -->
+    <path d="M -18,-20 L -28,-10 L -28,10 L -18,20" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95"/>
+    
+    <!-- Slash central -->
+    <line x1="-8" y1="22" x2="8" y2="-22" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Bracket derecho -->
+    <path d="M 18,-20 L 28,-10 L 28,10 L 18,20" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95"/>
+  </g>
+  
+  <!-- Punto decorativo -->
+  <circle cx="50" cy="85" r="3" fill="rgba(255,255,255,0.8)"/>
+</svg>

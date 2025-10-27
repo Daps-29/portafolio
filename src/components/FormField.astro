@@ -1,0 +1,53 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  type?: "text" | "email" | "tel" | "url";
+  placeholder?: string;
+  required?: boolean;
+  rows?: number;
+}
+
+const {
+  id,
+  label,
+  type = "text",
+  placeholder = "",
+  required = false,
+  rows,
+} = Astro.props;
+
+const isTextarea = rows !== undefined;
+---
+
+<div>
+  <label
+    for={id}
+    class="block text-sm font-medium mb-2 text-gray-900 dark:text-white"
+  >
+    {label}
+    {required && <span class="text-red-500">*</span>}
+  </label>
+
+  {
+    isTextarea ? (
+      <textarea
+        id={id}
+        name={id}
+        rows={rows}
+        required={required}
+        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition resize-none text-gray-900 dark:text-white"
+        placeholder={placeholder}
+      />
+    ) : (
+      <input
+        type={type}
+        id={id}
+        name={id}
+        required={required}
+        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition text-gray-900 dark:text-white"
+        placeholder={placeholder}
+      />
+    )
+  }
+</div>
